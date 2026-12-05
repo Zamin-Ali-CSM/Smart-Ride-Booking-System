@@ -97,23 +97,29 @@ public class Main {
 
             switch (choice) {
 
-                // 1. Register Rider
-                case 1:
+                
+// 1. Register Rider
+case 1:
 
-                    System.out.println("\n===== RIDER REGISTRATION =====");
+    System.out.println("\n===== RIDER REGISTRATION =====");
 
-                    System.out.print("Enter Rider Name: ");
-                    String riderName = scanner.nextLine();
+    System.out.print("Enter Rider Name: ");
+    String riderName = scanner.nextLine();
 
-                    System.out.print("Enter Phone Number: ");
-                    String riderPhone = scanner.nextLine();
+    System.out.print("Enter Phone Number: ");
+    String riderPhone = scanner.nextLine();
 
-                    rider = new Rider(riderName, riderPhone);
+    try {
+        rider = new Rider(riderName, riderPhone);
 
-                    System.out.println("\nRider registered successfully!");
-                    rider.displayDetails();
+        System.out.println("\nRider registered successfully!");
+        rider.displayDetails();
 
-                    break;
+    } catch (IllegalArgumentException e) {
+        System.out.println("\nRegistration Failed: " + e.getMessage());
+    }
+
+    break;
 
                 // 2. View Vehicles
                 case 2:
