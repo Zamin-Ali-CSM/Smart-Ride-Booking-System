@@ -36,16 +36,22 @@ public class Main {
 
             case 6:
 
-                System.out.print("Enter Location Name: ");
-                String name = scanner.nextLine();
+    System.out.print("Enter Location Name: ");
+    String name = scanner.nextLine();
 
-                System.out.print("Enter Latitude: ");
-                double latitude = Double.parseDouble(scanner.nextLine());
+    if (name == null || name.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+            "Location name cannot be empty!"
+        );
+    }
 
-                System.out.print("Enter Longitude: ");
-                double longitude = Double.parseDouble(scanner.nextLine());
+    System.out.print("Enter Latitude: ");
+    double latitude = Double.parseDouble(scanner.nextLine());
 
-                return new Location(name, latitude, longitude);
+    System.out.print("Enter Longitude: ");
+    double longitude = Double.parseDouble(scanner.nextLine());
+
+    return new Location(name, latitude, longitude);
 
             default:
                 throw new IllegalArgumentException(

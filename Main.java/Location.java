@@ -8,9 +8,15 @@ public class Location {
     // Constructor for predefined locations
     public Location(String placeName) {
 
-        this.placeName = placeName;
+        if (placeName == null || placeName.trim().isEmpty()) {
+    throw new IllegalArgumentException(
+        "Location name cannot be empty!"
+    );
+}
 
-        switch (placeName.toLowerCase()) {
+this.placeName = placeName.trim();
+
+switch (this.placeName.toLowerCase()) { 
 
             case "university of sindh":
                 latitude = 25.4300;
@@ -46,7 +52,11 @@ public class Location {
 
     // Constructor for custom locations
     public Location(String placeName, double latitude, double longitude) {
-
+     if (placeName == null || placeName.trim().isEmpty()) {
+    throw new IllegalArgumentException(
+        "Location name cannot be empty!"
+    );
+}
         if (latitude < -90 || latitude > 90 ||
             longitude < -180 || longitude > 180) {
 
@@ -55,7 +65,7 @@ public class Location {
             );
         }
 
-        this.placeName = placeName;
+        this.placeName = placeName.trim();
         this.latitude = latitude;
         this.longitude = longitude;
     }
